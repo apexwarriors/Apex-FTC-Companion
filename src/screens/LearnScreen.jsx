@@ -1,0 +1,41 @@
+// LEARN: free programming notes from Apex Warriors (Team 30451). The PDFs live in public/notes/.
+// To add a handout: put the PDF in public/notes/ and add one line to NOTES below.
+import React from 'react';
+import { BookOpen } from 'lucide-react';
+import { Card, Title, Note } from '../components/ui.jsx';
+
+const NOTES = [
+  { n: 0,  file: 'handout00.pdf', title: 'How Does the Robot Hear Us?', about: 'Connect the Driver Hub and keep everything up to date' },
+  { n: 1,  file: 'handout01.pdf', title: 'Talking to a Robot in Java', about: 'Your first Java: boxes, choices and loops' },
+  { n: 2,  file: 'handout02.pdf', title: 'What Happens When You Press START?', about: 'Follow the robot’s brain through a whole match' },
+  { n: 3,  file: 'handout03.pdf', title: 'Change One Number, Not Fifty', about: 'How one settings file keeps your code tidy' },
+  { n: 4,  file: 'handout04.pdf', title: 'How Does the Robot Feel the World?', about: 'Meet a robot’s five senses' },
+  { n: 5,  file: 'handout05.pdf', title: 'How Can a Robot Drive Sideways?', about: 'The math that makes a robot slide like a crab' },
+  { n: 10, file: 'handout10.pdf', title: 'Testing Like Scientists', about: 'How to test, learn and get better' }
+];
+
+export default function LearnScreen() {
+  const base = import.meta.env.BASE_URL + 'notes/';
+  return (
+    <div className="space-y-4">
+      <Card>
+        <Title sub="Free notes from Apex Warriors | Team 30451. Tap a handout to read it. Works without internet too.">Programming notes</Title>
+        <ul className="divide-y divide-mist/70">
+          {NOTES.map((h) => (
+            <li key={h.n}>
+              <a href={base + h.file} target="_blank" rel="noopener" className="flex items-center gap-3 py-3 hover:bg-field rounded-lg px-1">
+                <span className="flex items-center justify-center w-10 h-10 rounded-full bg-field font-display font-bold text-lg shrink-0">{h.n}</span>
+                <span className="min-w-0">
+                  <span className="block font-display font-bold text-lg leading-tight">{h.title}</span>
+                  <span className="block text-sm text-steel">{h.about}</span>
+                </span>
+                <BookOpen className="w-5 h-5 text-steel ml-auto shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Card>
+      <Note>New to FTC programming? Start with Handouts 0 and 1, then read them in order.</Note>
+    </div>
+  );
+}
