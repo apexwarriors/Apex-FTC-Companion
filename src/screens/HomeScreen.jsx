@@ -68,11 +68,11 @@ export default function HomeScreen({ go }) {
         </div>
         {(ranks.mi || ranks.world) && (
           <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
-            {[['Auto', 'auto'], ['TeleOp', 'dc'], ['Endgame', 'eg']].map(([lab, k]) => (
+            {[['Auto', 'auto'], ['TeleOp', 'dc'], ['Endgame', 'eg']].filter(([, k]) => (ranks.mi || ranks.world).data?.[k]).map(([lab, k]) => (
               <div key={k} className="rounded-lg bg-field p-2">
                 <div className="text-steel text-xs">{lab}</div>
                 <div className="font-display font-bold text-lg">{(ranks.mi || ranks.world).data[k].value.toFixed(1)}</div>
-                <div className="text-xs text-steel">{ranks.mi ? `#${ranks.mi.data[k].rank} ${REGION}` : ''}{ranks.mi && ranks.world ? ', ' : ''}{ranks.world ? `#${ranks.world.data[k].rank} world` : ''}</div>
+                <div className="text-xs text-steel">{ranks.mi?.data?.[k] ? `#${ranks.mi.data[k].rank} ${REGION}` : ''}{ranks.mi?.data?.[k] && ranks.world?.data?.[k] ? ', ' : ''}{ranks.world?.data?.[k] ? `#${ranks.world.data[k].rank} world` : ''}</div>
               </div>
             ))}
           </div>
@@ -93,6 +93,7 @@ export default function HomeScreen({ go }) {
 function RankBox({ label, r }) {
   if (!r) return <div className="rounded-lg bg-field p-3"><div className="text-sm text-steel">{label}</div><div className="font-display font-bold text-2xl">–</div></div>;
   const d = r.data;
+  if (!d?.tot || !d.count) return <div className="rounded-lg bg-field p-3"><div className="text-sm text-steel">{label}</div><div className="font-display font-bold text-2xl">–</div></div>;
   const pct = Math.max(1, Math.round((d.tot.rank / d.count) * 100));
   return (
     <div className="rounded-lg bg-field p-3">

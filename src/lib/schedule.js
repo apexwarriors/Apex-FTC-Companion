@@ -16,12 +16,16 @@ export function normalize(raw) {
       a: String(t.alliance || t.station || '').toLowerCase().startsWith('b') ? 'Blue' : 'Red'
     }));
     const sc = m.scores || {};
-    const short = /qual/i.test(level) ? 'Q' : /semi/i.test(level) ? 'SF' : /final/i.test(level) ? 'F' : 'P';
+    const short = /qual/i.test(level) ? 'Q' : /semi/i.test(level) ? 'SF' : /^final/i.test(level) ? 'F' : 'P';
     const red = sc.red?.totalPoints ?? null, blue = sc.blue?.totalPoints ?? null;
+    // FTCScout gives the match number as "id": quals 1, 2, 3...; playoffs 20000 + series x 1000 + game (23001 = series 3, game 1)
+    const num = m.matchNum ?? (m.id < 10000 ? m.id : m.id % 1000);
+    const playoff = short !== 'Q';
     return {
-      key: `${short}${m.series || 0}-${m.matchNum}`,
-      label: short === 'Q' ? `Q${m.matchNum}` : `${short}${m.series ? m.series + '-' : ''}${m.matchNum}`,
-      order: (short === 'Q' ? 0 : 1000) + (m.series || 0) * 50 + (m.matchNum || 0),
+      key: `${short}${m.series || 0}-${num}`,
+      num, playoff,
+      label: !playoff ? `Match ${num}` : `Playoff ${m.series || num}${m.series && num > 1 ? ' game ' + num : ''}`,
+      order: (playoff ? 1000 : 0) + (m.series || 0) * 50 + (num || 0),
       time: m.actualStartTime || m.scheduledStartTime || null,
       played: m.hasBeenPlayed ?? (red !== null && blue !== null),
       red: teams.filter((t) => t.a === 'Red').map((t) => t.n),
