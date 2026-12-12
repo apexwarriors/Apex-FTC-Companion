@@ -83,6 +83,10 @@ export default function App() {
   const [tab, go] = useTab();
   const [share, setShare] = useState(false);
   const [setup, setSetup] = useState(false);
+  // Tapping any tab (or the logo) always leaves the settings page
+  const goTab = (id) => { setSetup(false); go(id); };
+  // Learn, Calibration and Robot work before a team number is saved; the others need it
+  const needsTeam = ['home', 'matches', 'scout'].includes(tab.id);
   const { newer, update } = useUpdateCheck();
   const current = TABS.find((t) => t.id === tab.id);
   const Screen = current.Screen;
@@ -91,7 +95,7 @@ export default function App() {
     <div className="min-h-screen md:pl-24 pb-24 md:pb-8">
       <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur border-b border-mist">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <button onClick={() => go('home')} className="flex items-center gap-3 min-w-0 text-left">
+          <button onClick={() => goTab('home')} className="flex items-center gap-3 min-w-0 text-left">
             <img src={logo} alt="" className="w-9 h-9 object-contain" />
             <div className="min-w-0">
               <div className="font-display font-bold text-lg leading-none truncate">{APP.name}</div>
@@ -120,17 +124,17 @@ export default function App() {
 
       {/* Left rail on iPad / laptop */}
       <nav className="hidden md:flex fixed left-0 top-0 bottom-0 w-24 flex-col items-center gap-1 pt-20 bg-paper border-r border-mist z-20" aria-label="Main">
-        {TABS.map((t) => <NavButton key={t.id} t={t} active={tab.id === t.id} onClick={() => go(t.id)} />)}
+        {TABS.map((t) => <NavButton key={t.id} t={t} active={tab.id === t.id} onClick={() => goTab(t.id)} />)}
       </nav>
 
       <main className="max-w-5xl mx-auto px-4 pt-4">
-        {!isSetUp() ? <SetupScreen first /> : setup ? <SetupScreen onDone={() => setSetup(false)} /> : <Screen arg={tab.arg} go={go} openShare={() => setShare(true)} />}
+        {setup ? <SetupScreen onDone={() => setSetup(false)} first={!isSetUp()} /> : !isSetUp() && needsTeam ? <SetupScreen first /> : <Screen arg={tab.arg} go={go} openShare={() => setShare(true)} />}
       </main>
 
       {/* Bottom bar on phones */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-mist pb-[env(safe-area-inset-bottom)]" aria-label="Main">
         <div className="grid grid-cols-6">
-          {TABS.map((t) => <NavButton key={t.id} t={t} active={tab.id === t.id} onClick={() => go(t.id)} />)}
+          {TABS.map((t) => <NavButton key={t.id} t={t} active={tab.id === t.id} onClick={() => goTab(t.id)} />)}
         </div>
       </nav>
 
