@@ -6,6 +6,8 @@ import { useSchedule, ourAlliance } from '../lib/schedule.js';
 import { useRankings } from '../lib/rankings.js';
 import { ageText } from '../lib/ftcscout.js';
 import { Card, Title, Button, Note } from '../components/ui.jsx';
+import ProgressCard from '../components/ProgressCard.jsx';
+import { useTeamStats } from '../lib/teamStats.js';
 
 const time = (iso) => (iso ? new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : 'Time not set');
 
@@ -13,6 +15,7 @@ export default function HomeScreen({ go }) {
   const { code: eventCode, event } = useEvent();
   const sched = useSchedule(eventCode);
   const ranks = useRankings();
+  const stats = useTeamStats(eventCode);
   const next = sched.next;
   const al = next && ourAlliance(next);
   const partner = next && (al === 'Red' ? next.red : next.blue).filter((n) => n !== TEAM.number);
@@ -59,6 +62,8 @@ export default function HomeScreen({ go }) {
           {played.length > 0 && <span>Record here: {wins}-{played.length - wins}</span>}
         </div>
       </section>
+
+      <ProgressCard matches={sched.matches} stats={stats.map} compact />
 
       <Card>
         <Title sub="From FTCScout: best OPR this season (estimated points we add per match).">Our ranking</Title>

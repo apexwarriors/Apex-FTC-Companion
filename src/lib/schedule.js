@@ -6,6 +6,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TEAM } from '../config/team.js';
 import { getJson, paths, readSaved } from './ftcscout.js';
 
+// The parts of an alliance's score that matter for ranking (manual Table 10-2 and 13-1)
+const detail = (s) => (s ? {
+  np: s.totalPointsNp ?? null, auto: s.autoPoints ?? null, tips: s.tips ?? null,
+  swarm: !!s.swarmRp, poll1: !!s.pollinator1Rp, poll2: !!s.pollinator2Rp
+} : null);
+
 // Turns FTCScout's match list into simple rows
 export function normalize(raw) {
   const list = Array.isArray(raw) ? raw : raw?.matches || [];
@@ -31,7 +37,9 @@ export function normalize(raw) {
       red: teams.filter((t) => t.a === 'Red').map((t) => t.n),
       blue: teams.filter((t) => t.a === 'Blue').map((t) => t.n),
       redScore: red,
-      blueScore: blue
+      blueScore: blue,
+      red_: detail(sc.red), blue_: detail(sc.blue),
+      surrogates: (m.teams || []).filter((t) => t.surrogate).map((t) => t.teamNumber)
     };
   }).sort((a, b) => a.order - b.order);
 }
