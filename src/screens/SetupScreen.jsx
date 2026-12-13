@@ -34,6 +34,12 @@ export default function SetupScreen({ onDone, first }) {
   }, [f.number]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const ok = Number(f.number) > 0;
+  const [confirmReset, setConfirmReset] = useState(false);
+  const startOver = () => {
+    ['apexfc_team', 'apexfc_setting_event', 'apexfc_setting_eventMode', 'apexfc_teamEvents'].forEach((k) => localStorage.removeItem(k));
+    window.location.hash = '#home';
+    window.location.reload();
+  };
   const save = () => { saveTeam({ ...f, eventList: events.for === Number(f.number) ? events.list : [] }); onDone && onDone(); window.location.reload(); };
   const box = 'w-full min-h-11 px-3 rounded-lg border border-mist bg-paper text-base';
   return (
@@ -76,6 +82,20 @@ export default function SetupScreen({ onDone, first }) {
           {!first && <Button variant="quiet" onClick={onDone}>Cancel</Button>}
         </div>
       </Card>
+      {!first && (
+        <Card>
+          <Title sub="Clears the team number, region and event on this device and shows the welcome screen again. Scouting reports and the pick list are kept.">Start over</Title>
+          {!confirmReset
+            ? <Button variant="quiet" onClick={() => setConfirmReset(true)}>Start over</Button>
+            : (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold">Clear the team setup on this device?</span>
+                <Button onClick={startOver}>Yes, start over</Button>
+                <Button variant="quiet" onClick={() => setConfirmReset(false)}>No</Button>
+              </div>
+            )}
+        </Card>
+      )}
       {first && <Note>Everything stays on your device. Teammates can share scouting with the Team share button.</Note>}
     </div>
   );
