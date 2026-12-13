@@ -90,6 +90,7 @@ export default function HomeScreen({ go }) {
         <Shortcut title="Pre-match checklist" text="Battery, wires, gamepads, preloads" onClick={() => go('robot')} />
         <Shortcut title="Learn" text="Free notes: Java, sensors, driving, testing" onClick={() => go('learn')} />
         <Shortcut title="Calibration Lab" text="Find the best shooter speed from your tests" onClick={() => go('calibration')} />
+        <Shortcut title="How the app does its math" text="RP, OPR, playoff chances, calibration" onClick={() => go('math')} />
       </div>
     </div>
   );

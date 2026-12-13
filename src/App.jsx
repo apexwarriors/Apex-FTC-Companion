@@ -3,7 +3,7 @@
 // To add a new tab: make a file in src/screens/, then add one line to TABS below.
 // ============================================================================
 import React, { useEffect, useState } from 'react';
-import { Home, CalendarDays, ClipboardList, Wrench, SlidersHorizontal, BookOpen, Share2, RefreshCw, Settings } from 'lucide-react';
+import { Home, CalendarDays, ClipboardList, Wrench, SlidersHorizontal, BookOpen, Calculator, Share2, RefreshCw, Settings } from 'lucide-react';
 import { TEAM, APP, isSetUp } from './config/team.js';
 import { BUILD, useUpdateCheck } from './lib/updates.js';
 import { useSyncStatus } from './lib/sync.js';
@@ -12,6 +12,7 @@ import MatchesScreen from './screens/MatchesScreen.jsx';
 import ScoutScreen from './screens/ScoutScreen.jsx';
 import RobotScreen from './screens/RobotScreen.jsx';
 import LearnScreen from './screens/LearnScreen.jsx';
+import MathScreen from './screens/MathScreen.jsx';
 import TeamShare from './components/TeamShare.jsx';
 import SetupScreen from './screens/SetupScreen.jsx';
 import logo from '../public/apex-logo.png';
@@ -38,7 +39,8 @@ const TABS = [
   { id: 'scout', label: 'Scout', icon: ClipboardList, Screen: ScoutScreen },
   { id: 'robot', label: 'Robot', icon: Wrench, Screen: RobotScreen },
   { id: 'calibration', label: 'Calibration', icon: SlidersHorizontal, Screen: CalibrationScreen },
-  { id: 'learn', label: 'Learn', icon: BookOpen, Screen: LearnScreen }
+  { id: 'learn', label: 'Learn', icon: BookOpen, Screen: LearnScreen },
+  { id: 'math', label: 'Math', icon: Calculator, Screen: MathScreen }
 ];
 
 // The address bar remembers the tab, e.g. ...#scout  (so a tab can be shared or bookmarked)
@@ -133,7 +135,7 @@ export default function App() {
 
       {/* Bottom bar on phones */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-mist pb-[env(safe-area-inset-bottom)]" aria-label="Main">
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {TABS.map((t) => <NavButton key={t.id} t={t} active={tab.id === t.id} onClick={() => goTab(t.id)} />)}
         </div>
       </nav>
